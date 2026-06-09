@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Orkut – Mini Project</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+</head>
+<body>
+  <div class="orkut-root" style="position:relative;">
+    <div class="toast" id="toast"></div>
+    <div class="top-nav">
+      <div class="brand" onclick="showPage('home')">ork<span>ut</span></div>
+      <div class="nav-links">
+        <button class="active" id="nav-home" onclick="showPage('home')">home</button>
+        <button id="nav-profile" onclick="showPage('profile')">profile</button>
+        <button id="nav-friends" onclick="showPage('friends')">friends <span class="notification-badge">3</span></button>
+        <button id="nav-communities" onclick="showPage('communities')">communities</button>
+      </div>
+      <div class="search-bar">
+        <input type="text" placeholder="search people..." id="search-input" />
+        <button onclick="doSearch()">go</button>
+      </div>
+    </div>
+
+    <div class="layout" id="main-layout">
+      <!-- Left Sidebar -->
+      <div class="sidebar-left">
+        <div class="box">
+          <div class="box-header"><i class="ti ti-user"></i> my profile</div>
+          <div class="box-body profile-card">
+            <div class="avatar" id="main-avatar">RS</div>
+            <div class="profile-name">Rahul Sharma</div>
+            <div class="profile-sub">Mumbai, India 🇮🇳</div>
+            <div class="profile-quote">"Connecting since 2004 ✌️"</div>
+            <div class="profile-stats">
+              <div class="stat-box" onclick="showPage('friends')"><div class="stat-num">248</div><div class="stat-label">friends</div></div>
+              <div class="stat-box"><div class="stat-num">12</div><div class="stat-label">fans</div></div>
+              <div class="stat-box" onclick="showPage('communities')"><div class="stat-num">9</div><div class="stat-label">communities</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-header"><i class="ti ti-star"></i> karma</div>
+          <div class="box-body">
+            <div class="karma-bar">
+              <div class="karma-row"><span class="karma-label">cool</span><span class="k-pill cool">●●●●○</span></div>
+              <div class="karma-row"><span class="karma-label">sexy</span><span class="k-pill sexy">●●●○○</span></div>
+              <div class="karma-row"><span class="karma-label">trusty</span><span class="k-pill trusted">●●●●●</span></div>
+            </div>
+            <button class="who-btn" onclick="toast('Priya Kapoor, Amit Joshi and 3 others rated you!')">who rated me?</button>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-header"><i class="ti ti-users"></i> friends</div>
+          <div class="box-body">
+            <div class="friend-list" id="friend-list-sidebar"></div>
+            <button class="who-btn" onclick="showPage('friends')" style="margin-top:8px;">see all friends →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="main-feed">
+        <div class="page-home active" id="page-home">
+          <div class="box">
+            <div class="box-header"><i class="ti ti-pencil"></i> scrapbook</div>
+            <div class="scrap-composer">
+              <div class="mini-avatar">RS</div>
+              <textarea id="scrap-text" placeholder="write a scrap..."></textarea>
+              <button class="scrap-post-btn" onclick="postScrap()">post</button>
+            </div>
+            <div class="scraps" id="scraps-container"></div>
+          </div>
+          <div class="box">
+            <div class="box-header"><i class="ti ti-bell"></i> updates</div>
+            <div class="updates-list" id="updates-list"></div>
+          </div>
+        </div>
+
+        <div class="page-friends" id="page-friends">
+          <div class="box">
+            <div class="box-header"><i class="ti ti-users"></i> my friends (248)</div>
+            <div class="friends-grid" id="friends-grid"></div>
+          </div>
+        </div>
+
+        <div class="page-communities" id="page-communities">
+          <div class="box">
+            <div class="box-header"><i class="ti ti-world"></i> communities</div>
+            <div class="comm-grid" id="communities-grid"></div>
+          </div>
+        </div>
+
+        <div class="page-profile" id="page-profile">
+          <div class="box">
+            <div class="box-header"><i class="ti ti-id"></i> about me</div>
+            <div class="box-body about-grid">
+              <div style="text-align:center;">
+                <div class="avatar" style="width:80px;height:80px;font-size:30px;margin:0 auto 6px;">RS</div>
+                <div style="font-size:11px;color:#888;">change photo</div>
+              </div>
+              <div class="about-details">
+                <div class="detail-grid">
+                  <div><div class="detail-label">name</div><div class="detail-val">Rahul Sharma</div></div>
+                  <div><div class="detail-label">gender</div><div class="detail-val">male</div></div>
+                  <div><div class="detail-label">birthday</div><div class="detail-val">March 15, 1988</div></div>
+                  <div><div class="detail-label">relationship</div><div class="detail-val">single 😏</div></div>
+                  <div><div class="detail-label">hometown</div><div class="detail-val">Mumbai, India</div></div>
+                  <div><div class="detail-label">languages</div><div class="detail-val">Hindi, English</div></div>
+                </div>
+                <div style="margin-top:10px;">
+                  <div class="detail-label">about me</div>
+                  <div style="font-size:12px;color:#333;line-height:1.5;">Tech enthusiast, cricket lover, and chai addict. Love connecting with new people. Orkut is life! 🏏☕</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="box">
+            <div class="box-header"><i class="ti ti-heart"></i> testimonials (8)</div>
+            <div id="testimonials-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Sidebar -->
+      <div class="sidebar-right">
+        <div class="box">
+          <div class="box-header"><i class="ti ti-world"></i> my communities</div>
+          <div class="box-body">
+            <div class="communities-list" id="communities-sidebar"></div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="box-header"><i class="ti ti-sparkles"></i> friend requests</div>
+          <div class="box-body" id="friend-requests"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
